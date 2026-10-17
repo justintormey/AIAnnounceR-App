@@ -119,6 +119,10 @@ research/                           # Issue audits (e.g., multi-sport config)
 
 The live demo (`demo.justintormey.com`) is a S3 bucket + CloudFront distribution. Deploy config lives in `.local/` (gitignored). To deploy changes: `./scripts/deploy --dry-run` to preview, then `./scripts/deploy` to apply (S3 sync + CloudFront invalidation).
 
+### Analytics
+
+`index.html` `<head>` carries the self-hosted GoatCounter snippet (`https://ugh.8a9s.com/count.js`, preceded by the inline `window.goatcounter` path callback that records paths as `/<host><path>`). Plausible was retired on 2026-10-17; do not reintroduce a Plausible tag or `window.plausible(...)` calls. Keep the inline config script before `count.js`. Local previews (localhost, LAN, `file://`) are not counted.
+
 ### Test Infrastructure
 
 Tests live in `tests/` and run via Vitest. Coverage includes roster state, storage persistence, and text-generator logic. No UI tests (they're hard without a full test browser). Verify UI changes manually in a real browser before claiming done.

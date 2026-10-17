@@ -45,6 +45,8 @@ Team-specific roster data and deploy config live in `.local/` (gitignored, never
 
 🟡 **active** — functional MVP. Public reference project. Personal instance (Monty) used at actual lacrosse games.
 
+Current version: **v0.2.1** (2026-10-17). Analytics: self-hosted GoatCounter at `https://ugh.8a9s.com` (see the 2026-10-17 session log entry; Plausible is retired).
+
 ---
 
 ## Unfinished Work
@@ -103,6 +105,24 @@ Team-specific roster data and deploy config live in `.local/` (gitignored, never
 ---
 
 ## Session Log
+
+### 2026-10-17 - Analytics moved to self-hosted GoatCounter (Plausible retired), v0.2.1
+
+**Supersedes** the 2026-06-10 Plausible entry below. On 2026-10-17 the owner retired the self-hosted Plausible CE (and Colima/Docker) on jmini and replaced it with GoatCounter v2.7.0, a single native Go binary on SQLite, served at the same `https://ugh.8a9s.com` through the existing Cloudflare Tunnel. All Plausible history (2026-06-10 onward) was imported into GoatCounter. Plausible's `/js/script*.js` and `/api/event` no longer exist.
+
+**Files changed:**
+- `index.html`: replaced the Plausible `<script defer data-domain=...>` tag in `<head>` with the standard two-line GoatCounter snippet (inline `window.goatcounter` path callback, then `https://ugh.8a9s.com/count.js` with `data-goatcounter="https://ugh.8a9s.com/count"`). Header version display bumped to v0.2.1.
+- `package.json` / `package-lock.json`: 0.2.0 to 0.2.1 (PATCH; the shipped page's behavior changed).
+- `CHANGELOG.md`: dated 0.2.1 entry; the previously Unreleased block is released under 0.2.1.
+- `CLAUDE.md`: short analytics note under Agent Notes.
+
+**Notes:**
+- The path callback records live pageviews as `/demo.justintormey.com/cougarcast`, which lines up with the imported Plausible history. One GoatCounter site covers all of the owner's domains; the dashboard is private.
+- Outbound-link and file-download auto tracking (the old Plausible enhanced variant) is not available in GoatCounter and was dropped as an accepted loss. The page never called `window.plausible(...)`, so there were no custom events to convert.
+- No CSP on this page (no meta tag, none in the S3/CloudFront response headers), so nothing needed adapting.
+- count.js ignores localhost, LAN hosts and `file://`, so local previews and the open-`index.html` workflow are not counted.
+
+---
 
 ### 2026-06-10 — Privacy-respecting analytics (Plausible)
 

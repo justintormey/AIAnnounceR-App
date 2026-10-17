@@ -9,6 +9,15 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+---
+
+## [0.2.1] - 2026-10-17
+
+### Changed
+- Analytics moved from Plausible to the self-hosted GoatCounter at `https://ugh.8a9s.com` (Plausible was retired on 2026-10-17 and its full history was imported into GoatCounter). `index.html` `<head>` now loads `https://ugh.8a9s.com/count.js`, preceded by a small inline `window.goatcounter` path callback so live pageviews are recorded as `/demo.justintormey.com/cougarcast`, matching the imported history. Cookieless, no PII, no consent banner. The outbound-link and file-download auto tracking of the old Plausible enhanced script is dropped (accepted loss). Local previews (localhost, LAN, `file://`) are not counted.
+
+This is the first tagged release to include the entries below. They were previously listed under Unreleased and had already shipped to the live demo via CI-on-push. The Plausible analytics entry below is superseded by the GoatCounter change above.
+
 ### Added
 - Privacy-respecting analytics — the live demo (`demo.justintormey.com/cougarcast/`) now reports to the shared `demo.justintormey.com` Plausible site via a tracking snippet in `index.html` `<head>`. Uses the **enhanced** variant (`script.file-downloads.outbound-links.js`) to capture outbound clicks (GitHub / repo) and file downloads — the engagement signals that matter for a showcase demo. Self-hosted Plausible Community Edition on the owner's Mac Mini home server (Docker, Cloudflare Tunnel at `https://ugh.8a9s.com`); cookieless, no PII, GDPR-friendly, no consent banner (2026-06-10).
 - Auto-announce score at period end — when advancing to the next period, CougarCast automatically generates a natural-language score summary and sends it to ElevenLabs TTS for PA broadcast (issue #9). Configurable via the Sport Configuration section in Settings. Gracefully degrades to text-only if no API key or voice is configured.
@@ -85,7 +94,8 @@ Versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - localStorage persistence with JSON import/export
 - Sport presets for 7 sports (lacrosse, basketball, football, soccer, hockey, baseball, softball)
 
-[Unreleased]: https://github.com/justintormey/CougarCast/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/justintormey/CougarCast/compare/v0.2.1...HEAD
+[0.2.1]: https://github.com/justintormey/CougarCast/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/justintormey/CougarCast/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/justintormey/CougarCast/compare/v0.0.1...v0.1.0
 [0.0.1]: https://github.com/justintormey/CougarCast/releases/tag/v0.0.1
